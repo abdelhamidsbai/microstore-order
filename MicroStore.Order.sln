@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroStore.Order.Domain", "MicroStore.Order.Domain\MicroStore.Order.Domain.csproj", "{3BD2E499-DCEE-45ED-9437-AD424AED51EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroStore.Order.Infrastructure", "MicroStore.Order.Infrastructure\MicroStore.Order.Infrastructure.csproj", "{61C098BF-7ADE-4FC6-AB08-72E1DB1C7EF0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroStore.Order.Api", "MicroStore.Order.Api\MicroStore.Order.Api.csproj", "{EA2F14A3-C4F2-4A1B-905A-9A715CE31968}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3BD2E499-DCEE-45ED-9437-AD424AED51EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BD2E499-DCEE-45ED-9437-AD424AED51EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BD2E499-DCEE-45ED-9437-AD424AED51EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BD2E499-DCEE-45ED-9437-AD424AED51EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61C098BF-7ADE-4FC6-AB08-72E1DB1C7EF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61C098BF-7ADE-4FC6-AB08-72E1DB1C7EF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61C098BF-7ADE-4FC6-AB08-72E1DB1C7EF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61C098BF-7ADE-4FC6-AB08-72E1DB1C7EF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA2F14A3-C4F2-4A1B-905A-9A715CE31968}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA2F14A3-C4F2-4A1B-905A-9A715CE31968}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA2F14A3-C4F2-4A1B-905A-9A715CE31968}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA2F14A3-C4F2-4A1B-905A-9A715CE31968}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

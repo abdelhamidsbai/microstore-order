@@ -1,93 +1,315 @@
-# microstore-order
+# MicroStore Order Service
 
+Microservice de gestion des commandes pour l'architecture microservices **MicroStore**. Ce service implémente une **Architecture Hexagonale** avec .NET 8, SQLite et le pattern **CQRS** (séparation logique des DTOs).
 
+## Architecture
 
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Structure du Projet
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/cesi-sbai/microstore-order.git
-git branch -M main
-git push -uf origin main
+MicroStore.Order/
+├── MicroStore.Order.Domain/          # Couche domaine
+│   ├── Entities/
+│   │   └── Order.cs
+│   └── Repositories/
+│       └── IOrderRepository.cs
+├── MicroStore.Order.Infrastructure/   # Couche infrastructure
+│   ├── Data/
+│   │   └── OrderDbContext.cs
+│   └── Repositories/
+│       └── SqliteOrderRepository.cs
+├── MicroStore.Order.Api/              # Couche API
+│   ├── Controllers/
+│   │   └── OrdersController.cs
+│   ├── Clients/
+│   │   └── ProductServiceClient.cs
+│   ├── Dtos/
+│   │   ├── Commands/
+│   │   │   └── CreateOrderCommand.cs
+│   │   └── ViewModels/
+│   │       └── OrderViewModel.cs
+│   ├── Program.cs
+│   ├── appsettings.json
+│   └── appsettings.Development.json
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
 ```
 
-## Integrate with your tools
+## Technologies
 
-* [Set up project integrations](https://gitlab.com/cesi-sbai/microstore-order/-/settings/integrations)
+- **.NET 8**
+- **Entity Framework Core 8.0** avec SQLite
+- **ASP.NET Core Web API**
+- **Swagger/OpenAPI**
+- **Docker** (multi-stage build)
 
-## Collaborate with your team
+## Installation et Démarrage
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Prérequis
 
-## Test and Deploy
+- .NET 8 SDK
+- Docker et Docker Compose (optionnel)
 
-Use the built-in continuous integration in GitLab.
+### Installation Locale
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+# Cloner le repository
+git clone <repository-url>
+cd microstore-order
 
-***
+# Restaurer les dépendances
+dotnet restore
 
-# Editing this README
+# Compiler la solution
+dotnet build
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Exécuter les migrations
+dotnet ef database update -p MicroStore.Order.Infrastructure -s MicroStore.Order.Api
 
-## Suggestions for a good README
+# Démarrer l'API
+cd MicroStore.Order.Api
+dotnet run
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+L'API sera disponible à : `http://localhost:5000`
 
-## Name
-Choose a self-explaining name for your project.
+### Avec Docker Compose
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+# Construire et démarrer les services
+docker-compose up -d
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+# Vérifier l'état des services
+docker-compose ps
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+# Consulter les logs
+docker-compose logs -f order-service
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## API Endpoints
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Créer une Commande
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+**POST** `/api/orders`
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+**Requête :**
+```json
+{
+  "productId": 1,
+  "quantity": 2
+}
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Réponse (201 Created) :**
+```json
+{
+  "id": 1,
+  "date": "2024-12-07T10:30:00Z",
+  "total": 49.98
+}
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Erreurs possibles :**
+- `400 Bad Request` : Produit non trouvé ou erreur de communication avec le service Product
+- `500 Internal Server Error` : Erreur serveur
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Récupérer Toutes les Commandes
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+**GET** `/api/orders`
+
+**Réponse (200 OK) :**
+```json
+[
+  {
+    "id": 1,
+    "date": "2024-12-07T10:30:00Z",
+    "total": 49.98
+  },
+  {
+    "id": 2,
+    "date": "2024-12-07T11:00:00Z",
+    "total": 99.99
+  }
+]
+```
+
+## Configuration
+
+### appsettings.json
+
+```json
+{
+  "ProductServiceUrl": "http://product-service",
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=orders.db"
+  }
+}
+```
+
+**Variables d'environnement :**
+- `ProductServiceUrl` : URL de base du service Product (défaut: http://product-service)
+- `ConnectionStrings:DefaultConnection` : Chaîne de connexion SQLite
+
+### appsettings.Development.json
+
+```json
+{
+  "ProductServiceUrl": "http://localhost:8001"
+}
+```
+
+## Flux de Création d'une Commande
+
+1. Le client envoie une requête `POST /api/orders` avec `ProductId` et `Quantity`
+2. Le contrôleur `OrdersController` traite la requête
+3. Le `ProductServiceClient` appelle l'API Product pour récupérer le prix
+4. Le prix est multiplié par la quantité pour calculer `TotalAmount`
+5. L'entité `Order` est créée et sauvegardée via le Repository
+6. Un `OrderViewModel` est retourné au client
+
+## Modèle de Données
+
+### Entité Order
+
+| Propriété | Type | Description |
+|-----------|------|-------------|
+| Id | int | Identifiant unique (clé primaire) |
+| OrderDate | DateTime | Date de création de la commande |
+| ProductId | int | Référence au produit commandé |
+| Quantity | int | Quantité commandée |
+| TotalAmount | double | Montant total de la commande |
+
+### DTOs (Pattern CQRS)
+
+**CreateOrderCommand** (ce que le client envoie)
+```csharp
+public class CreateOrderCommand
+{
+    public int ProductId { get; set; }
+    public int Quantity { get; set; }
+}
+```
+
+**OrderViewModel** (ce qu'on affiche)
+```csharp
+public class OrderViewModel
+{
+    public int Id { get; set; }
+    public DateTime Date { get; set; }
+    public double Total { get; set; }
+}
+```
+
+## Communication Inter-Services
+
+### ProductServiceClient
+
+Client HTTP pour communiquer synchrone avec le service Product.
+
+**Méthode :**
+```csharp
+Task<double> GetProductPriceAsync(int productId)
+```
+
+**Implémentation :**
+- Appelle `GET /api/products/{id}` sur le service Product
+- Parse la réponse JSON pour extraire la propriété `price`
+- Gère les erreurs de communication
+
+**Configuration HttpClient :**
+```csharp
+builder.Services.AddHttpClient<ProductServiceClient>(client =>
+{
+    client.BaseAddress = new Uri(productServiceUrl);
+});
+```
+
+## Docker
+
+### Dockerfile Multi-Stage
+
+Le Dockerfile utilise 2 stages pour optimiser la taille de l'image :
+
+1. **Stage Build** : Compile l'application
+2. **Stage Runtime** : Exécute l'application (image finale plus légère)
+
+**Build :**
+```bash
+docker build -t microstore-order:latest .
+```
+
+**Run :**
+```bash
+docker run -p 8080:8080 -e ProductServiceUrl=http://host.docker.internal:8001 microstore-order:latest
+```
+
+## Logging
+
+Les logs sont configurés avec les niveaux suivants :
+
+- **Development** : Debug
+- **Production** : Information
+
+Logs disponibles dans :
+- Console
+- Application Insights (optionnel)
+
+## Tests
+
+Pour tester l'API localement, utilisez **Swagger UI** :
+
+```
+http://localhost:5000/swagger/index.html
+```
+
+Ou avec `curl` :
+
+```bash
+# Créer une commande
+curl -X POST http://localhost:5000/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"productId": 1, "quantity": 2}'
+
+# Récupérer toutes les commandes
+curl http://localhost:5000/api/orders
+```
+
+## Dépannage
+
+### La base de données n'est pas créée
+
+La migration est automatique via `EnsureCreated()` au démarrage de l'application.
+
+### Erreur de connexion au service Product
+
+Vérifiez que :
+1. La variable `ProductServiceUrl` est correctement configurée
+2. Le service Product est en cours d'exécution
+3. Les services sont sur le même réseau (si Docker)
+
+### Port déjà utilisé
+
+Modifiez le port dans `docker-compose.yml` ou utilisez une variable d'environnement :
+
+```bash
+PORT=8003 docker-compose up
+```
+
+## Évolutions Futures
+
+- [ ] Implémenter la pagination pour `GetAllAsync()`
+- [ ] Ajouter la validation des DTOs avec FluentValidation
+- [ ] Intégrer Message Queue (RabbitMQ, Kafka) pour la communication asynchrone
+- [ ] Ajouter la persistance des événements (Event Sourcing)
+- [ ] Implémenter MediatR pour CQRS complet
+- [ ] Ajouter les tests unitaires et d'intégration
+- [ ] Configurer CI/CD avec GitLab CI
+
+## Contribution
+
+Les contributions sont bienvenues ! Veuillez créer une issue ou un merge request.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[Spécifier la licence]

@@ -1,0 +1,34 @@
+### Variables
+@baseUrl = http://localhost:5000
+@productServiceUrl = http://localhost:8001
+
+### Créer une commande
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### Récupérer toutes les commandes
+GET {{baseUrl}}/api/orders
+Content-Type: application/json
+
+### Créer une 2ème commande
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 5
+}
+
+### Créer une 3ème commande
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 10
+}
